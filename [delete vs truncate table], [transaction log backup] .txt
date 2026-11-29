@@ -1,0 +1,24 @@
+SEARCH TASK : 
+1- Delete vs truncate 
+			  delete:                                                    truncarte:
+			delete from [schema].[table];				truncate table [schema].[table];
+			بيمسح صف بصف 						بيمسح الجدول كله مره واحده
+			where ممكن استخدم فيه						 where معرفش استخدم فيه
+			deleted trigger بيشغل ال 					 deleted trigger مش بيتخزن ف
+			
+
+2- Transaction Log Backup
+	BACKUP LOG [DB Name] TO DISK = '';
+
+full backup الاساس عندنا ان احنا نكون عاملين 
+transaction log وبعد كدا بنقعد كل فتره بنعمل  
+علشان لو عايز ارجع لاي نقطه بعد الفل بقدر ارجعلها تاني عن طريق اني اتحكم في الترانساكشن ال عاوزه يعني مثلا عامل 3 ترانساكشن وعايز ارجع للتاني بحدد الاول وبكتب بعده نوريكفر 
+وبحدد التاني وبكتب بعده ريكفر يعني مفيش اي ريكفر جاي بعد دا وساعتها اقدر اشوف الداتا بعد ال ريكفر
+وعندي ستوب ات بحدد الوقت ال عاوز اقف عنده قبل م المشكله تواجهني او تحصل 
+بمعني : ان انا بقدر اقف عند نقطه زمنيه انا ال بحددهاا بعينها زي مثلا.....
+RESTORE DATABASE MyDb FROM DISK = '' WITH NORECOVERY;     برجع الفل باك اب 
+RESTORE LOG MyDb FROM DISK = 'log1.trn' WITH NORECOVERY; برجع اول ترانساكشن اتعمل 
+RESTORE LOG MyDb FROM DISK = 'log2.trn' WITH NORECOVERY; تاني ترانساكشن و وبقوله نو ريكفري عشان لسه فيه ملف هضيفه
+RESTORE LOG MyDb FROM DISK = 'log3.trn' WITH STOPAT = '2026-11-29 10:39:00', RECOVERY; 
+دا بقااا برجع الترانساكشن الاخير واقوله وقف الباك اب عند الزمن كذا علشان مثلا حصل مشكله بعدها مش عاوز ارجعها 
+وبقوله ريكفري يعني خلاص كدا دا اخر باك اب عايزه 
